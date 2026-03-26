@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>User Management</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .top-section {
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 60%;
+      margin: auto;
+      margin-top: 20px;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+    }
+
+    th {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    p {
+      font-size: 16px;
+      color: #555;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>User Management System</h2>
+
+<div class="top-section">
+  <button onclick="loadUsers()">Load Users</button>
+  <p><b>👉 Click the "Load Users" button to view user data</b></p>
+</div>
+
+<p id="message"></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Email</th>
+    </tr>
+  </thead>
+
+  <tbody id="userTable"></tbody>
+</table>
+
+<script>
+  async function loadUsers() {
+    const msg = document.getElementById("message");
+    msg.innerText = "Loading users... ⏳";
+
+    try {
+      const res = await fetch("http://localhost:3000/users");
+      const users = await res.json();
+
+      const table = document.getElementById("userTable");
+      table.innerHTML = "";
+
+      users.forEach(user => {
+        const row = `
+          <tr>
+            <td>${user.id}</td>
+            <td>${user.name}</td>
+            <td>${user.email}</td>
+          </tr>
+        `;
+        table.innerHTML += row;
+      });
+
+      msg.innerText = "Users loaded successfully ✅";
+    } catch (error) {
+      msg.innerText = "Error loading users ❌";
+    }
+  }
+</script>
+
+</body>
+</html>

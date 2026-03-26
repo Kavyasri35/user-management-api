@@ -1,0 +1,12 @@
+[
+  { "id": 1, "name": "Kavya", "email": "kavya@gmail.com" },
+  { "id": 2, "name": "Ravi", "email": "ravi@gmail.com" },
+  { "id": 3, "name": "Sita", "email": "sita@gmail.com" },
+  { "id": 4, "name": "Rahul", "email": "rahul@gmail.com" },
+  { "id": 5, "name": "Anjali", "email": "anjali@gmail.com" },
+  { "id": 6, "name": "Kiran", "email": "kiran@gmail.com" },
+  { "id": 7, "name": "Priya", "email": "priya@gmail.com" },
+  { "id": 8, "name": "Arjun", "email": "arjun@gmail.com" },
+  { "id": 9, "name": "Meena", "email": "meena@gmail.com" },
+  { "id": 10, "name": "Vikram", "email": "vikram@gmail.com" }
+]
