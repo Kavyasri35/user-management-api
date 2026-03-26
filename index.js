@@ -32,14 +32,12 @@ app.get("/users", (req, res) => {
 
   const { search, sort, order } = req.query;
 
-  // Search
   if (search) {
     users = users.filter(user =>
       user.name.toLowerCase().includes(search.toLowerCase())
     );
   }
 
-  // Sort
   if (sort) {
     users.sort((a, b) => {
       if (order === "desc") {
@@ -67,7 +65,7 @@ app.get("/users/:id", (req, res) => {
 });
 
 
-// ✅ POST (Create User)
+// ✅ POST
 app.post("/users", (req, res) => {
   const users = getUsers();
 
@@ -84,7 +82,7 @@ app.post("/users", (req, res) => {
 });
 
 
-// ✅ PUT (Update User)
+// ✅ PUT
 app.put("/users/:id", (req, res) => {
   let users = getUsers();
 
@@ -105,7 +103,7 @@ app.put("/users/:id", (req, res) => {
 });
 
 
-// ✅ DELETE User
+// ✅ DELETE
 app.delete("/users/:id", (req, res) => {
   let users = getUsers();
 
@@ -117,7 +115,9 @@ app.delete("/users/:id", (req, res) => {
 });
 
 
-// Start server
-app.listen(3000, () => {
-  console.log("Server running on port 3000");
+// ✅ IMPORTANT (for deployment)
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
 });
